@@ -1,0 +1,4 @@
+,AUC,Precisão,Recall,F1-Score
+LogisticRegression,0.622932781247651,0.31,0.63,0.41
+RandomForest,0.6306088906391905,0.31,0.59,0.41
+GradientBoosting,0.6389745654174965,0.25,0.0,0.0

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Machine Learning para Transplante de Rins</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+        
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: white !important;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--secondary-color);
+            display: inline-block;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+            padding: 1rem;
+        }
+        
+        .card-img-top {
+            max-height: 300px;
+            object-fit: contain;
+            background-color: #f8f9fa;
+            padding: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+            border-color: #2980b9;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+        
+        .table-responsive {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .table {
+            margin-bottom: 0;
+        }
+        
+        .table thead {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .highlight {
+            background-color: rgba(52, 152, 219, 0.1);
+            font-weight: bold;
+        }
+        
+        .model-comparison {
+            margin-top: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .slide-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slide-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+        }
+        
+        .slide img {
+            max-width: 100%;
+            height: auto;
+            margin: 1rem 0;
+        }
+        
+        .slide {
+            display: none;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        .slide-title {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .slide-content {
+            margin-bottom: 1.5rem;
+        }
+        
+        .slide-number {
+            text-align: center;
+            color: #777;
+            margin-top: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                padding: 2rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Transplante de Rins ML</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Início</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#objetivos">Objetivos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#modelos">Modelos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#resultados">Resultados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#slides">Apresentação</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1>Modelo de Machine Learning para Pacientes na Fila de Transplante de Rins</h1>
+                    <p>Utilizando algoritmos de machine learning para prever o risco de óbito na fila e a chance de receber transplante.</p>
+                </div>
+                <div class="col-md-4 text-center">
+                    <i class="bi bi-activity" style="font-size: 6rem;"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Objetivos Section -->
+    <section class="container my-5" id="objetivos">
+        <h2 class="section-title">Objetivos do Projeto</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <i class="bi bi-exclamation-triangle me-2"></i>Prever Risco de Óbito
+                    </div>
+                    <div class="card-body">
+                        <p>Identificar pacientes com maior risco de óbito enquanto aguardam na fila de espera para transplante de rim, permitindo intervenções precoces e melhor gestão de prioridades.</p>
+                        <h5>Principais variáveis:</h5>
+                        <ul>
+                            <li>Idade no registro (age_at_list_registration)</li>
+                            <li>Diabetes</li>
+                            <li>Tipo sanguíneo (Blood_type)</li>
+                            <li>Doença de base (underline_disease)</li>
+                            <li>Tempo em diálise (time_on_Dialysis)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <i class="bi bi-heart-pulse me-2"></i>Prever Chance de Transplante
+                    </div>
+                    <div class="card-body">
+                        <p>Estimar a probabilidade de um paciente receber um transplante de rim, ajudando a gerenciar expectativas e planejar tratamentos alternativos quando necessário.</p>
+                        <h5>Principais variáveis:</h5>
+                        <ul>
+                            <li>Idade no registro (age_at_list_registration)</li>
+                            <li>cPRA (Percentual de Reatividade contra Painel)</li>
+                            <li>Tipo sanguíneo (Blood_type)</li>
+                            <li>Transplante anterior (prior_transplant)</li>
+                            <li>Diabetes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <i class="bi bi-people me-2"></i>Identificar Perfis de Pacientes
+                    </div>
+                    <div class="card-body">
+                        <p>Agrupar pacientes com características similares para identificar padrões e desenvolver estratégias de tratamento personalizadas para cada grupo.</p>
+                        <h5>Método:</h5>
+                        <p>Utilizamos o algoritmo K-means para clustering, identificando 2 perfis distintos de pacientes com base em suas características clínicas e demográficas.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        <i class="bi bi-bar-chart me-2"></i>Comparar Algoritmos
+                    </div>
+                    <div class="card-body">
+                        <p>Avaliar o desempenho de diferentes algoritmos de machine learning para identificar as abordagens mais eficazes para cada objetivo.</p>
+                        <h5>Algoritmos comparados:</h5>
+                        <ul>
+                            <li>KNN (K-Nearest Neighbors)</li>
+                            <li>Árvore de Decisão</li>
+                            <li>Naive Bayes</li>
+                            <li>Regressão Logística</li>
+                            <li>Ridge Classifier</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modelos Section -->
+    <section class="container my-5" id="modelos">
+        <h2 class="section-title">Árvores de Decisão</h2>
+        <p class="lead mb-4">As árvores de decisão oferecem uma visualização clara e interpretável dos fatores que influenciam as previsões do modelo.</p>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        Árvore para Prever Morte na Fila
+                    </div>
+                    <img src="arvore_simplificada_morte_na_fila.png" class="card-img-top" alt="Árvore de Decisão para Morte na Fila">
+                    <div class="card-body">
+                        <h5 class="card-title">Principais insights:</h5>
+                        <ul>
+                            <li>Idade é o fator mais determinante (ponto de corte: 45,5 anos)</li>
+                            <li>Para pacientes mais velhos, o tempo em diálise é crucial (ponto de corte: 6,5 anos)</li>
+                            <li>Para pacientes mais jovens, a idade continua sendo importante (ponto de corte: 37,5 anos)</li>
+                            <li>Diabetes é um fator relevante para pacientes jovens</li>
+                        </ul>
+                        <p><strong>Acurácia:</strong> 75,70%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        Árvore para Prever Recebimento de Transplante
+                    </div>
+                    <img src="arvore_simplificada_recebimento_transplante.png" class="card-img-top" alt="Árvore de Decisão para Recebimento de Transplante">
+                    <div class="card-body">
+                        <h5 class="card-title">Principais insights:</h5>
+                        <ul>
+                            <li>Idade é o fator mais determinante (ponto de corte inicial: 18,5 anos)</li>
+                            <li>Pacientes jovens com baixo cPRA (≤ 10,5) têm maior chance de receber transplante</li>
+                            <li>Para pacientes mais velhos, a idade continua sendo importante (ponto de corte: 56,5 anos)</li>
+                        </ul>
+                        <p><strong>Acurácia:</strong> 72,92%</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <h2 class="section-title mt-5">Importância das Variáveis</h2>
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        Importância para Morte na Fila
+                    </div>
+                    <img src="importancia_variaveis_morte_na_fila.png" class="card-img-top" alt="Importância das Variáveis para Morte na Fila">
+                    <div class="card-body">
+                        <p>A idade no momento do registro é, de longe, a variável mais importante para prever o risco de óbito, seguida pelo tempo em diálise e presença de diabetes.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card">
+                    <div class="card-header">
+                        Importância para Recebimento de Transplante
+                    </div>
+                    <img src="importancia_variaveis_recebimento_transplante.png" class="card-img-top" alt="Importância das Variáveis para Recebimento de Transplante">
+                    <div class="card-body">
+                        <p>A idade no momento do registro também é a variável mais importante para prever a chance de recebimento de transplante, seguida pelo cPRA e tipo sanguíneo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resultados Section -->
+    <section class="container my-5" id="resultados">
+        <h2 class="section-title">Comparação de Modelos</h2>
+        <p class="lead mb-4">Comparamos o desempenho de diferentes algoritmos de machine learning para cada objetivo.</p>
+        
+        <div class="model-comparison">
+            <h4>Modelos para Prever Morte na Fila</h4>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Modelo</th>
+                            <th>AUC</th>
+                            <th>Acurácia</th>
+                            <th>Precisão</th>
+                            <th>Recall</th>
+                            <th>F1-Score</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>KNN</td>
+             
+(Content truncated due to size limit. Use line ranges to read in chunks)
