@@ -26,7 +26,9 @@ from sklearn.base import clone
 from . import data, preprocessing
 from .config import ARTIFACT_DIR_NAMES, DEFAULT_RANDOM_STATE, TASKS
 from .modeling import ModelConfig
+import os
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 @dataclass
 class EvaluationArtifacts:

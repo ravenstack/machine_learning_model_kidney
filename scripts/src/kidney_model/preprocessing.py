@@ -10,7 +10,9 @@ from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from .config import CATEGORICAL_FEATURES, NUMERIC_FEATURES
+import os
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def build_preprocessor(feature_names: Iterable[str]) -> ColumnTransformer:
     """Cria um pré-processador com imputação, escala e codificação one-hot."""

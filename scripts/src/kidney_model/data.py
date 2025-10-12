@@ -10,7 +10,9 @@ import numpy as np
 import pandas as pd
 
 from .config import TASKS
+import os
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 @dataclass
 class TaskDataset:
