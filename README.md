@@ -49,7 +49,3 @@ As fases iniciais do projeto incluem:
 
 O produto final deve identificar perfis de maior risco e variáveis-chave que podem ser usadas para orientar intervenções clínicas e políticas de alocação de recursos.
 
----
-
-**[Seu nome/Organização]**
-*Data de Início: MM/AAAA*
